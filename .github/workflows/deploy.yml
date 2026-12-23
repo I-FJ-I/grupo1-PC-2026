@@ -29,3 +29,10 @@ jobs:
             name: MyStack
             template: lab-network.yaml
 
+      - name: Deploy application to AWS CloudFormation
+        uses: aws-actions/aws-cloudformation-github-deploy@v2
+        with:
+          name: MyAppStack
+          template: lab-application.yaml
+          parameter-overrides: "NetworkStackName=MyStack"
+
